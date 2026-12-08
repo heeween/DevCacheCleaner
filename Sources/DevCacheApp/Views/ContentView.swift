@@ -4,6 +4,7 @@ import AppKit
 
 private enum AppSection: Hashable {
     case developerCaches
+    case fullCleanup
     case largeFiles
     case settings
 }
@@ -16,6 +17,8 @@ struct ContentView: View {
         NavigationSplitView {
             List(selection: $selection) {
                 Section("清理工具") {
+                    Label("Full Cleanup", systemImage: "list.bullet.clipboard")
+                        .tag(AppSection.fullCleanup)
                     Label("开发缓存", systemImage: "hammer.fill")
                         .tag(AppSection.developerCaches)
                     Label("大文件", systemImage: "doc.richtext.fill")
@@ -32,6 +35,8 @@ struct ContentView: View {
         } detail: {
             Group {
                 switch selection ?? .developerCaches {
+                case .fullCleanup:
+                    CleanupWorkflowView()
                 case .developerCaches:
                     DeveloperCachesView()
                 case .largeFiles:
@@ -576,4 +581,5 @@ private struct ToastView: View {
 #Preview {
     ContentView()
         .environmentObject(CacheViewModel())
+        .environmentObject(CleanupWorkflowModel())
 }

@@ -280,6 +280,23 @@ extension CacheAnalyzer {
                             ))
                         }
                     }
+
+                    // Quick Boot快照：关闭模拟器时保存的内存状态（ram.bin），可安全删除
+                    let snapshotsPath = avdPath.appendingPathComponent(avd).appendingPathComponent("snapshots")
+                    if fileManager.fileExists(atPath: snapshotsPath.path) {
+                        let size = getDirectorySize(at: snapshotsPath)
+                        if size > 0 {
+                            caches.append(CacheInfo(
+                                path: snapshotsPath.path,
+                                size: size,
+                                lastModified: getLastModifiedDate(at: snapshotsPath),
+                                isSafeToDelete: true,
+                                category: .androidStudio,
+                                description: "AVD模拟器快照: \(avd)",
+                                tip: "删除后模拟器下次启动会冷启动（稍慢），不影响模拟器内的应用数据；请先退出模拟器再清理"
+                            ))
+                        }
+                    }
                 }
             } catch {
                 print("警告: 无法访问AVD目录")
