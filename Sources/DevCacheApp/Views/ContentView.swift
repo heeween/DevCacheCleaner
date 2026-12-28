@@ -49,7 +49,6 @@ struct ContentView: View {
         }
         .task {
             if viewModel.caches.isEmpty { viewModel.analyzeAllCaches() }
-            if viewModel.dockerUsage == nil { viewModel.refreshDocker() }
         }
         .overlay(alignment: .bottom) {
             if let message = viewModel.toastMessage {
@@ -103,7 +102,7 @@ private struct DeveloperCachesView: View {
             PageHeader(
                 eyebrow: "DEVELOPER CLEANUP",
                 title: "开发缓存",
-                subtitle: "集中查看 Xcode、Android Studio、Node.js 和 Docker 的开发环境占用。",
+                subtitle: "集中查看 Xcode、Android Studio 和 Node.js 的缓存占用。",
                 actions: {
                     Button {
                         viewModel.analyzeAllCaches()
