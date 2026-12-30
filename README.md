@@ -8,24 +8,32 @@
 
 ## 中文
 
-DevCache Cleaner 帮助开发者释放磁盘空间，默认将选中的文件移到废纸篓。完整清理支持在单独确认后永久删除选定的废纸篓项目。它可以分析常见开发工具缓存、查找大文件，并将选中的内容移动到 macOS 废纸篓，方便需要时恢复。
+DevCache Cleaner 通过清理开发工具缓存和大文件来释放磁盘空间。
 
 ### 功能
 
 - 分析 Xcode、Android Studio、Gradle、npm、Yarn、pnpm 和模拟器缓存。
-- **Full Cleanup** 扫描本机项目依赖，支持按站点清理 Chrome 缓存、检查旧工具版本、卸载应用和受支持的后台助手，以及调整选定项目的工具版本。
-- 扫描可访问磁盘位置中的大文件。
-- 支持设置 100 MB 到 100 GB 的大文件阈值。
+- 在 **Full Cleanup**（完整清理）中检查项目依赖和旧工具版本，选择要清理的项目或要更改的项目工具版本，再审核计划。
+- 在可访问的磁盘位置扫描普通文件，大小阈值可设为 100 MB 到 100 GB。
 - 按大小排序，并显示路径、类型和最后修改时间。
-- 支持单项删除和多选批量删除。
-- 支持在访达中定位文件。
-- 默认移到废纸篓。完整清理的永久删除仅对单独确认的废纸篓项目生效。
-- 扫描大文件时跳过系统关键目录、应用程序包和 Time Machine 数据。
+- 可删除单个项目或批量删除选中的项目，也可在访达中定位文件。
+- 扫描大文件时跳过受保护的系统路径、根目录下的 Applications 文件夹和 Time Machine 的专用挂载路径。
 - 开发缓存、大文件和 AI 设置分别使用独立页面。
-- 支持通过 OpenAI-compatible 大模型批量分析大文件和开发缓存，不上传文件内容。
-- 双击项目即可开始 AI 分析，也可以多选后批量分析。
-- 给出中文的谨慎删除建议，并支持一键复制废纸篓命令。
-- 可在 AI 设置页面直接检测模型连接是否正常。
+- 使用 OpenAI-compatible 大模型分析大文件和开发缓存，不上传文件内容。双击可分析单个项目，多选可批量分析。
+- AI 分析会用简体中文给出谨慎的删除建议，也会提供可检查并一键复制的移到废纸篓命令。
+- 在 **AI 设置** 页面可测试模型连接。
+
+### 完整清理（Full Cleanup）
+
+点击 **Scan Mac**，查找已安装的 Android SDK 软件包、过时的 VS Code 扩展、Chromium 构建、Playwright for Go 驱动、各站点的 Chrome Cache Storage、应用支持文件夹、应用、受支持的旧版启动辅助程序和废纸篓项目。扫描会在已挂载的本地卷上查找 Gradle、Flutter 和 Playwright 项目文件。点击 **Scan coverage** 可查看扫描根目录、跳过的目录类型和无法读取的位置。扫描结果和配置数据保存在本机。
+
+选好要清理的项目。如需更改项目工具版本，点击 **Change project tool**。点击 **Review** 审核计划。若已知依赖仍在使用目标，须先完成并验证解除该依赖所需的工具变更或移除操作。用途未知的项目默认不勾选，可移除的项目需要手动勾选才会移到废纸篓。无法识别的应用支持文件夹和启动项可供查看。
+
+清理站点的 Chrome Cache Storage 前须退出 Chrome。清理后，Cookie、登录状态和其他站点存储会保留，离线资源需要重新下载。移除某些启动辅助程序可能需要 macOS 管理员授权或重启。卸载应用只会将应用程序包移到废纸篓，本地数据和辅助程序需另行选择。
+
+项目工具变更支持检测到的 FVM Flutter 版本、可编辑的 Android NDK 版本声明（直接指定版本号或继承 Flutter 设置）、项目使用的 Gradle JDK，以及直接将 Playwright 列为开发依赖的独立 pnpm 项目。验证时可能会运行所选项目的 Gradle Wrapper 或包管理器。系统级默认设置和随附的 Java 会保留。Android 虚拟设备的注册项可单独移到废纸篓，设备的本地数据会保留。
+
+应用计划前会重新检查目标和依赖。若目标在审核后发生变化，或出现新的依赖，相应步骤会跳过，需要重新扫描和审核。某一步失败后，其他独立步骤仍可继续。清理报告显示各步骤的结果，并分别列出移到废纸篓的项目大小和永久删除的项目大小。两项大小都基于扫描估算。若要在应用内释放废纸篓占用的空间，点击 **Rescan Mac**，再选择要永久删除的项目。
 
 ### AI 配置
 
@@ -34,7 +42,7 @@ DevCache Cleaner 帮助开发者释放磁盘空间，默认将选中的文件移
 - Base URL：`https://openrouter.ai/api/v1`
 - 模型：`openrouter/free`
 
-请在应用的 **AI 设置** 页面填写 API Key。Key 只保存在本机 macOS 用户设置中，不会提交到这个公开仓库。项目提供了安全的配置模板 [AIConfiguration.example.json](AIConfiguration.example.json)，请不要把真实 Key 提交到源码、安装包或 Release。
+在应用的 **AI 设置** 页面填写 API Key。密钥只保存在本机 macOS 用户设置中。公开仓库提供配置模板 [AIConfiguration.example.json](AIConfiguration.example.json)，请勿将真实密钥放入源码、安装包或 Release。
 
 ### 界面截图
 
@@ -57,7 +65,7 @@ DevCache Cleaner 帮助开发者释放磁盘空间，默认将选中的文件移
 swift build -c release
 ```
 
-构建 macOS 安装包：
+运行以下命令构建 macOS 安装包。
 
 ```bash
 ./scripts/package-local.sh
@@ -71,16 +79,14 @@ swift build -c release
 swift run DevCacheCleanerApp
 ```
 
-如需扫描更多磁盘内容，请在 **系统设置 → 隐私与安全性 → 完全磁盘访问权限** 中授权本应用。macOS 仍可能跳过当前用户无法访问的位置。
+如需扩大扫描范围，请在 **系统设置 → 隐私与安全性 → 完全磁盘访问权限** 中授权本应用。macOS 仍可能跳过当前用户无法访问的位置。
 
 ### 安全机制
 
-DevCache Cleaner 采用保守的清理策略：
-
-- 删除操作需要在界面中确认。
-- 文件会移动到废纸篓，在清空废纸篓前可以恢复。
-- 大文件扫描会排除系统关键路径。
-- 缓存项目会区分“安全清理”和“需要确认”。
+- 普通清理会将文件移到 macOS 废纸篓，永久删除前可恢复。
+- 点击删除选中的大文件或清理缓存后，应用直接将相应项目移到废纸篓。
+- 应用将缓存项目标为“可安全清理”或“需要确认”。清理选中的缓存时，请先检查所选项目。
+- **Full Cleanup** 仅能永久删除明确选中的当前用户废纸篓顶层项目。此操作无法撤销，须单独确认。也可在确认框选 **Apply without deleting**，执行计划中其余符合条件的步骤。
 
 ### 许可证
 
@@ -88,43 +94,42 @@ MIT License，详见 [LICENSE](LICENSE)。
 
 ## English
 
-DevCache Cleaner helps developers understand and reclaim disk space. It analyzes common development caches, finds large files, and moves selected items to the macOS Trash so they can be restored if needed. Full Cleanup can also permanently delete individually selected Trash items after a separate confirmation.
+DevCache Cleaner shows how much disk space common development caches and large files use. You can free up space by removing the items you select.
 
 ### Features
 
 - Analyze Xcode, Android Studio, Gradle, npm, Yarn, pnpm, and simulator caches.
-- Review dependency-aware cleanup and selected project tool changes in the **Full Cleanup** workspace.
-- Scan accessible disk locations for large regular files.
-- Set a configurable large-file threshold from 100 MB to 100 GB.
+- In **Full Cleanup**, check project dependencies and older tool versions, then review the cleanup items and project tool changes you select.
+- Scan accessible disk locations for regular files using a size threshold you can set from 100 MB to 100 GB.
 - Sort results by size and inspect path, type, and modification date.
-- Delete individual items or multiple selected items at once.
+- Delete items one at a time or in batches.
 - Reveal files in Finder.
-- Move deleted items to Trash instead of permanently removing them.
-- Skip protected system locations, application bundles, and Time Machine data during large-file scans.
+- Skip protected system paths, the top-level Applications folder, and the dedicated Time Machine mount path during large-file scans.
 - Separate developer-cache, large-file, and AI settings workspaces.
-- Analyze one or multiple large files or developer-cache entries through an OpenAI-compatible model without uploading file contents.
-- Double-click an entry to start AI analysis, or select multiple entries and analyze them together.
-- Generate a cautious deletion recommendation and a reviewable Trash command with one-click copy.
-- Test the configured AI endpoint directly from the AI Settings page.
+- Double-click a large file or developer-cache entry to analyze it, or select several for batch analysis. The app uses an OpenAI-compatible model without uploading file contents.
+- AI analysis gives a cautious deletion recommendation in Simplified Chinese and a command you can review and copy in one click to move the item to Trash.
+- Test the configured AI endpoint in **AI Settings**.
 
 ### Full Cleanup
 
-Choose **Scan Mac** to inventory installed Android SDK packages, obsolete VS Code extensions, Chromium builds and Playwright for Go drivers, Chrome Cache Storage by site, app support folders, apps, supported legacy startup helpers, and Trash items. Project discovery searches mounted local volumes for Gradle, Flutter and Playwright project files. **Scan coverage** shows skipped or unreadable locations. Results and configuration data used by Full Cleanup stay on the Mac.
+Choose **Scan Mac** to find installed Android SDK packages, obsolete VS Code extensions, Chromium builds, Playwright for Go drivers, Chrome Cache Storage by site, app support folders, apps, supported legacy startup helpers, and Trash items. The scan searches mounted local volumes for Gradle, Flutter, and Playwright project files. **Scan coverage** shows scan roots, which types of folders the scan skips, and unreadable locations. Scan results and configuration data stay on the Mac.
 
-Select items and any project tool changes, then choose **Review**. Known dependencies block removal until the dependent tool change or removal has verified. An item with unknown usage starts unselected and can be moved to Trash by explicit selection. Chrome must be closed before clearing a site's Cache Storage. Cookies, sign-ins, and other Chrome site storage are preserved. Some startup helpers need macOS administrator approval or a restart. Unrecognized app support folders and startup items are available for inspection.
+Select items to clean up. To change a project tool version, choose **Change project tool**. Then choose **Review** to check the plan. If a known dependency still uses an item, removal waits until the tool change or removal that resolves the dependency passes verification. Items with unknown usage start unselected. If an item can be removed, select it yourself to move it to Trash. You can inspect unrecognized app support folders and startup items.
+
+Quit Chrome before clearing a site's Chrome Cache Storage. Cookies, sign-ins, and other site storage stay intact. Offline resources will need to download again. Removing some startup helpers may require macOS administrator approval or a restart. Uninstalling an app moves its bundle to Trash. Select local data and helpers separately to remove them.
 
 Project tool changes support detected FVM Flutter versions, editable literal or Flutter-inherited Android NDK declarations, project Gradle JDKs, and standalone pnpm projects with a direct Playwright dev dependency. Verification can run the selected project's Gradle wrapper or package manager. Machine-wide defaults and bundled Java are preserved. An Android virtual device registration can be moved to Trash separately from its local device data.
 
-Apply the reviewed plan to see results for every step. Independent changes can continue after a failure. The report separates estimated size moved to Trash from permanently deleted bytes. To reclaim space through the app, rescan and select the exact Trash items you want to permanently delete.
+Full Cleanup rechecks targets and dependencies before applying the plan. If a target changed after review or new dependencies appeared, the affected step is skipped and needs another scan and review. Independent steps can continue after a failure. The cleanup report shows each step's result and lists separate size estimates for items moved to Trash and items permanently deleted. To free up space from Trash through the app, choose **Rescan Mac**, then select the items to delete permanently.
 
 ### AI configuration
 
-The default provider is OpenRouter's free-model router:
+By default, the app uses OpenRouter's free-model router.
 
 - Base URL: `https://openrouter.ai/api/v1`
 - Model: `openrouter/free`
 
-Enter your API key in the app's **AI Settings** page. The key is stored in local macOS user settings and is intentionally not committed to this public repository. A safe configuration template is available at [AIConfiguration.example.json](AIConfiguration.example.json). Never commit a real API key to source code, packages, or releases.
+Enter your API key in **AI Settings**. The app stores it only in local macOS user settings. The public repository includes a configuration template at [AIConfiguration.example.json](AIConfiguration.example.json). Keep real API keys out of source code, packages, and releases.
 
 ### Screenshots
 
@@ -165,12 +170,10 @@ For broader disk access, grant the app permission in **System Settings → Priva
 
 ### Safety
 
-DevCache Cleaner is designed to be conservative:
-
-- Deletion is confirmed in the UI.
-- Files moved to Trash are recoverable. Full Cleanup requires a separate confirmation to permanently delete explicitly selected Trash items.
-- System-critical paths are excluded from large-file scans.
-- Cache entries are classified as safe or requiring confirmation.
+- Regular cleanup moves files to the macOS Trash. You can restore them until they are permanently deleted.
+- Deleting selected large files or cleaning caches moves the affected items straight to Trash.
+- The app marks cache entries as safe or as requiring confirmation. Check your selection before cleaning selected caches.
+- **Full Cleanup** can permanently delete only explicitly selected items directly in the current user's Trash. This action cannot be undone and requires separate confirmation. Choose **Apply without deleting** in the confirmation dialog to run the remaining eligible steps in the plan.
 
 ### License
 
